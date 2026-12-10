@@ -1,0 +1,16 @@
+--- a/leaderboard/leaderboard/leaderboard_evaluator.py
++++ b/leaderboard/leaderboard/leaderboard_evaluator.py
+@@ -64,5 +64,5 @@
+ def get_weather_id(weather_conditions):
+     from xml.etree import ElementTree as ET
+-    tree = ET.parse('leaderboard/data/weather.xml')
++    tree = ET.parse(os.path.join(os.path.dirname(__file__), '..', 'data', 'weather.xml'))
+     root = tree.getroot()
+     def conditions_match(weather, conditions):
+--- a/leaderboard/leaderboard/utils/route_parser.py
++++ b/leaderboard/leaderboard/utils/route_parser.py
+@@ -132,3 +132,3 @@
+-                for elem in scenario.getchildren():
++                for elem in scenario:
+                     if elem.tag == 'trigger_point':
+                         scenario_config.trigger_points.append(convert_elem_to_transform(elem))

@@ -1,0 +1,46 @@
+# CARLA / Bench2Drive runtime configuration.
+#
+# Select a route by registry name, basename, or ID. See smoke_test.py --list-routes.
+# Export CARLA_ROOT before Python starts. See the repository README for simulator setup.
+# Set fail2drive_carla_root only when using a distinct 0.9.16 root with the loose content pack.
+fail2drive_carla_root: ''
+
+host: localhost
+# 0 = auto-assign a free port/display at startup (carla_utils._setup_simulation):
+#   port -> first free >= 2000, traffic_manager_port -> first free >= 8000,
+#   x_display_num -> first free display. streaming_port has no auto-free logic and
+#   defaults to rpc_port + 1. Using 0 keeps concurrent direct `main_carla.py` runs from
+#   colliding on (or killing) each other's CARLA server. Set an explicit port only when
+#   you deliberately want to pin one. (run_carla.sh / carla_job.sh override these anyway.)
+port: 0
+streaming_port: 0
+x_display_num: 0
+traffic_manager_port: 0
+traffic_manager_seed: 0
+debug: 0
+record: ''
+timeout: 7200  # RPC and agent watchdog timeout in seconds.
+
+# Leaderboard agent module: defaults to ogbench.carla.leaderboard_agents.observation_only
+# (registers a small sensor suite and never produces controls; the gym wrapper drives).
+track: SENSORS
+resume: False
+checkpoint: ./simulation_results.json
+debug_checkpoint: ./live_results.txt
+# CARLA UE / rendering adapter index (leaderboard subprocess). JAX RL GPU is separate:
+# set ``training_gpu_rank`` in the agent config (e.g. steervla_dsrl_config.py).
+gpu_rank: 0
+repetitions: 1
+repetition_index: 0
+
+# Terminate early when a counted collision is followed by sustained low speed.
+crash_stuck_speed_threshold: 0.1
+crash_stuck_steps: 20
+crash_stuck_penalty: -5.0
+
+# Force a new episode after this many env steps (0 = no limit).
+max_episode_steps: 4000
+
+# Per-step reward shaping (defaults in carla_utils.py).
+# Dense progress = weight * Δroute% / 100; whole-route reward = weight.
+progress_reward_weight: 5.0

@@ -1,0 +1,79 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "ogbench"
+version = "1.2.1"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "gymnasium",
+    "numpy",
+    "pyyaml",
+    "scipy",
+    "setuptools>=69,<81",
+    "carla==0.9.16",
+    "dictor",
+    "requests",
+    "opencv-python>=4.2,<4.12",
+    "pygame",
+    "tabulate",
+    "pexpect",
+    "transforms3d",
+    "py-trees==0.8.3",
+    "networkx>=2.2",
+    "shapely>=1.7.1",
+    "psutil",
+    "xmlschema>=1.0.18",
+    "ephem",
+    "matplotlib",
+    "six",
+    "simple-watchdog-timer",
+]
+authors = [
+    { name = "Seohong Park" },
+    { name = "Kevin Frans" },
+    { name = "Benjamin Eysenbach" },
+    { name = "Sergey Levine" },
+]
+maintainers = [
+    { name = "Seohong Park", email = "seohong@berkeley.edu" }
+]
+license = { file = "LICENSE" }
+classifiers = ["License :: OSI Approved :: MIT License"]
+dynamic = ["description"]
+
+[project.optional-dependencies]
+steervla = [
+    "ogbench-steervla-runtime",
+    "jax[cuda12]>=0.5.3",
+    "flax>=0.8.4",
+    "distrax>=0.1.5",
+    "google-genai>=2.5.0",
+    "ml-collections>=1.0.0",
+    "wandb>=0.26.0",
+    "moviepy",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+]
+simlingo = [
+    "peft>=0.17,<0.18",
+    "hydra-core==1.3.2",
+    "timm>=1.0",
+    "accelerate>=1.0",
+    "ujson",
+]
+dev = ["pytest>=9.0.3", "ruff"]
+
+[project.urls]
+Home = "https://github.com/seohongpark/ogbench"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.uv.sources]
+ogbench-steervla-runtime = { path = "vendor/openpi" }
